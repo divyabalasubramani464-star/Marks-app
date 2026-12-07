@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Marks Predictor - CS-A-G09</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;text-align:center;background:#eef2ff;padding:15px}
+.box{background:white;padding:20px;border-radius:20px;max-width:480px;margin:auto;box-shadow:0 5px 20px #aaa}
+h1{color:#4f46e5;font-size:24px}
+input{padding:12px;width:80%;font-size:18px;border:2px solid #4f46e5;border-radius:10px;text-align:center}
+button{padding:12px 25px;background:#4f46e5;color:white;border:none;border-radius:10px;font-size:18px;margin-top:10px}
+#result{color:green;font-size:22px}
+table{margin:15px auto;border-collapse:collapse;width:90%}
+td,th{border:1px solid #ccc;padding:8px}
+th{background:#4f46e5;color:white}
+.small{color:grey;font-size:13px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>📚 Student Marks Predictor</h1>
+<p>Team CS-A-G09 | 10 Friends Data</p>
+
+<p><b>Neenga Evvlo Mani Padikuringa?</b></p>
+<input type="range" id="hours" min="1" max="10" value="5" oninput="showVal(); predict()">
+<p>Hours: <b id="hval">5</b></p>
+
+<button onclick="predict()">Predict Marks 🔮</button>
+<h2 id="result"></h2>
+<p id="formula"></p>
+
+<h3>10 Friends Data</h3>
+<table>
+<tr><th>Hours</th><th>Marks</th></tr>
+<tr><td>1</td><td>20</td></tr>
+<tr><td>2</td><td>25</td></tr>
+<tr><td>3</td><td>35</td></tr>
+<tr><td>4</td><td>40</td></tr>
+<tr><td>5</td><td>50</td></tr>
+<tr><td>6</td><td>55</td></tr>
+<tr><td>7</td><td>65</td></tr>
+<tr><td>8</td><td>70</td></tr>
+<tr><td>9</td><td>85</td></tr>
+<tr><td>10</td><td>95</td></tr>
+</table>
+<p class="small">Linear Regression Model Use Panni Predict Panrom</p>
+</div>
+
+<script>
+let data = [[1,20],[2,25],[3,35],[4,40],[5,50],[6,55],[7,65],[8,70],[9,85],[10,95]];
+function showVal(){ document.getElementById("hval").innerText = document.getElementById("hours").value; }
+function predict(){
+  showVal();
+  let n = data.length, sumX=0, sumY=0, sumXY=0, sumX2=0;
+  for(let d of data){ sumX+=d[0]; sumY+=d[1]; sumXY+=d[0]*d[1]; sumX2+=d[0]*d[0]; }
+  let m = (n*sumXY - sumX*sumY) / (n*sumX2 - sumX*sumX);
+  let b = (sumY - m*sumX)/n;
+  let h = parseFloat(document.getElementById("hours").value);
+  let mark = m*h + b;
+  if(mark>100) mark=100;
+  document.getElementById("result").innerText = h + " Mani = " + mark.toFixed(1) + " Marks 🎉";
+  document.getElementById("formula").innerText = "Formula: Marks = " + m.toFixed(2) + " x Hours + " + b.toFixed(2);
+}
+predict();
+</script>
+</body>
+</html>
